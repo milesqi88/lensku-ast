@@ -1,0 +1,20 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "checkJs": false,
+    "allowJs": true,
+    "noEmit": true,
+    "skipLibCheck": true,
+    "strict": false
+  },
+  "include": [
+    "types.d.ts",
+    "packages/**/*.js",
+    "examples/**/*.mjs"
+  ],
+  "exclude": [
+    "node_modules"
+  ]
+}
