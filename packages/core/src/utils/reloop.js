@@ -117,7 +117,7 @@ export function extractBlock(stmts, stateVar) {
   // 无可识别的尾部转移:块内(任意深度)是否给 state 赋值?
   //   否 → 真终止(return/throw 等)。
   //   是但没解析出干净转移(else-if 链 / 分支内三元 / 更怪的尾形态)→ 抛 BailError,
-  //   安全退回 flat —— 绝不误判为终止而丢后继(这是老实现的静默 miscompile 根源)。
+  //   安全退回 flat —— 绝不误判为终止而丢后继(避免静默 miscompile)。
   for (const s of stmts) if (assignsState(s, stateVar)) throw new BailError('无法识别的状态转移尾形态(含状态赋值)');
   return { code: stmts, branch: { kind: 'terminal' } };
 }

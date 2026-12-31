@@ -1,0 +1,25 @@
+{
+  "name": "string-array-junk",
+  "input": "../../local-verify/01-string-array-junk.obf.js",
+  "expected": "expected.js",
+  "steps": [
+    { "use": "normalize-string-literal" },
+    { "use": "resolve-decoder-aliases" },
+    { "use": "decode-string-array" },
+    { "use": "drop-decoder-cluster" },
+    { "use": "collect-junk-dict" },
+    {
+      "label": "normalize",
+      "repeat": "fixpoint",
+      "group": [
+        { "use": "inline-junk-dict" },
+        { "use": "constant-fold" },
+        { "use": "normalize-logical" },
+        { "use": "restore-ternary" },
+        { "use": "restore-return" },
+        { "use": "restore-sequence" },
+        { "use": "normalize-block" }
+      ]
+    }
+  ]
+}

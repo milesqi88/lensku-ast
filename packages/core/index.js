@@ -4,6 +4,15 @@ export { Registry, validateTransform } from './src/registry.js';
 export { createContext } from './src/context.js';
 export { parseCode, generateCode, normalizeCode } from './src/utils/ast.js';
 export { probes, runProbes } from './probes/index.js';
+export { planRecipe, profileCode, detectControlFlowStrategies } from './src/planner.js';
+export { verifyEquivalence, canonicalizeValue } from './src/verify.js';
+export { unifiedDiff } from './src/diff.js';
+export {
+  CATEGORY_LABELS,
+  TRANSFORM_CATALOG,
+  TRANSFORM_META_MAP,
+  DISPATCHER_STRATEGIES,
+} from './src/metadata.js';
 // Read-only abstract interpreter: computes known values along a state graph without mutating AST.
 export { interpret, describe as describeValue, K, UNK, NESTR } from './src/utils/interpret.js';
 

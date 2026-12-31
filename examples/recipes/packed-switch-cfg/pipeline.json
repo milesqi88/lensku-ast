@@ -1,0 +1,35 @@
+{
+  "name": "packed-switch-cfg",
+  "input": "../../local-verify/02-packed-switch-cfg.obf.js",
+  "steps": [
+    {
+      "use": "recover-control-flow",
+      "options": {
+        "strategy": "packed-switch",
+        "structure": "reloop",
+        "propagate": true,
+        "rename": true
+      }
+    },
+    {
+      "label": "normalize",
+      "repeat": "fixpoint",
+      "group": [
+        { "use": "constant-fold" },
+        { "use": "normalize-logical" },
+        { "use": "restore-ternary" },
+        { "use": "restore-return" },
+        { "use": "restore-sequence" },
+        { "use": "normalize-block" }
+      ]
+    },
+    {
+      "label": "control-flow-cleanup",
+      "repeat": "fixpoint",
+      "group": [
+        { "use": "simplify-control-flow" },
+        { "use": "recover-if-else" }
+      ]
+    }
+  ]
+}

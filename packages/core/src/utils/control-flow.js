@@ -22,7 +22,7 @@
 // 一一对应(可达性按 state 建键,天然无碰撞),等价性一目了然;不可达块被自然剔除。
 //
 // 本工具只做「CFG 恢复 + 干净单层状态机重发射」;把状态机再结构化成 if/while(relooping)
-// 是另一个独立 transform 的职责(见 DESIGN §6 L2)。
+// 由独立的 reloop.js 模块负责。
 
 import _traverse from '@babel/traverse';
 import * as t from '@babel/types';

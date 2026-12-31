@@ -200,7 +200,7 @@ function locateBareVarCluster(ast) {
 
   // 2) 解码器:顶层的一个"带形参、体内以成员方式引用数组变量"的函数。三种绑定形态:
   //    - function D(idx,key){...}              (函数声明)
-  //    - var D = function(idx,key){...}         (函数表达式绑定 var,ajax)
+  //    - var D = function(idx,key){...}         (函数表达式绑定 var)
   //    - var D = (idx,key)=>{...}               (箭头,少见)
   //   解码器整条语句一起切原文(带反美化自卫,必须原文求值)。
   let decoderName = null;

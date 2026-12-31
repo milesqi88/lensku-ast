@@ -15,8 +15,12 @@
   "engines": {
     "node": ">=20.0.0"
   },
+  "types": "./types.d.ts",
   "exports": {
-    ".": "./packages/core/index.js"
+    ".": {
+      "types": "./types.d.ts",
+      "default": "./packages/core/index.js"
+    }
   },
   "bin": {
     "lensku-ast": "./packages/cli/lensku-ast.js"

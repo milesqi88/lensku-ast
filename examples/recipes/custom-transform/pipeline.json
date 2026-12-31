@@ -1,0 +1,10 @@
+{
+  "name": "custom-transform-demo",
+  "input": "input/sample.obf.js",
+  "expected": "expected.js",
+  "steps": [
+    { "use": "normalize-string-literal" },
+    { "use": "restore-sequence" },
+    { "use": "custom:member-dot-notation" }
+  ]
+}

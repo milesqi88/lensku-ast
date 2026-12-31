@@ -1,6 +1,6 @@
 // 定位字符串数组解码器簇,在沙箱里求值,把 decoder(0xNN[, k]) 调用替换为字面量。
 // 自动定位字符串数组与解码器,通过别名传播覆盖全部别名调用,并在沙箱求值后替换回字面量。
-// 别名(var x = decoder)自动传播 —— 彻底取代那 2026 条手抄名单。
+// 别名(var x = decoder)自动传播,无需手工维护别名清单。
 
 import _traverse from '@babel/traverse';
 import * as t from '@babel/types';
@@ -29,7 +29,7 @@ export default {
       return { changed: 0 };
     }
 
-    // 允许 options.decoder 覆盖探测结果(L1 差异兜底)。
+    // 允许通过 options.decoder 显式覆盖自动探测结果。
     const decoderName = /** @type {string} */ (options.decoder) || cluster.decoderFnName;
 
     // 在沙箱里拼装并求值解码器簇。bare-var 家族的三段代码已由定位器 compact 生成,
