@@ -487,13 +487,14 @@ function cmdInit(argv) {
 function cmdDeobfuscate(argv) {
   const { positionals, flags } = parseArgs(argv, new Set(['o', 'out', 'save-recipe', 'opcode-table']));
   const filePath = positionals[0];
-  if (!filePath) throw new Error('deobfuscate requires an input JS file path');
-  if (!fs.existsSync(filePath) || fs.statSync(filePath).isDirectory()) {
+  if (!filePath) throw new Error('deobfuscate requires an input JS file path or "-" for stdin');
+  const isStdin = filePath === '-';
+  if (!isStdin && (!fs.existsSync(filePath) || fs.statSync(filePath).isDirectory())) {
     throw new Error(`Input file not found: ${filePath}`);
   }
 
-  const code = fs.readFileSync(filePath, 'utf8');
-  const baseName = path.basename(filePath);
+  const code = isStdin ? fs.readFileSync(0, 'utf8') : fs.readFileSync(filePath, 'utf8');
+  const baseName = isStdin ? 'stdin.js' : path.basename(filePath);
   const stem = baseName.replace(/\.obf\.js$|\.js$/i, '') || 'sample';
   const plannerOpts = readPlannerFlags(flags);
   const plan = planRecipe(code, {
@@ -505,7 +506,8 @@ function cmdDeobfuscate(argv) {
   /** @type {string[]} */
   const logs = [];
   const logger = flags.verbose && !flags.json ? (msg) => console.error(msg) : (msg) => logs.push(msg);
-  const context = createContext({ config: { dir: path.dirname(path.resolve(filePath)) }, logger });
+  const contextDir = isStdin ? process.cwd() : path.dirname(path.resolve(filePath));
+  const context = createContext({ config: { dir: contextDir }, logger });
   const pipe = new Pipeline({ registry: createRegistry(), context });
   pipe.load(code);
   pipe.run(plan.recipe);
@@ -528,7 +530,11 @@ function cmdDeobfuscate(argv) {
     savedRecipeDir = path.resolve(flags['save-recipe']);
     const inputDir = path.join(savedRecipeDir, 'input');
     fs.mkdirSync(inputDir, { recursive: true });
-    fs.copyFileSync(filePath, path.join(inputDir, baseName));
+    if (isStdin) {
+      fs.writeFileSync(path.join(inputDir, baseName), code, 'utf8');
+    } else {
+      fs.copyFileSync(filePath, path.join(inputDir, baseName));
+    }
     fs.writeFileSync(
       path.join(savedRecipeDir, 'pipeline.json'),
       `${JSON.stringify(plan.recipe, null, 2)}\n`,
@@ -839,7 +845,7 @@ function printUsage() {
       'Usage:\n' +
       '  lensku-ast list [--json]                         List built-in transforms and strategies\n' +
       '  lensku-ast profile <file|recipe-dir> [--json]    Inspect obfuscation patterns and applicability\n' +
-      '  lensku-ast deobfuscate <file> [options]          Zero-config auto-planned deobfuscation\n' +
+      '  lensku-ast deobfuscate <file|-> [options]        Zero-config auto-planned deobfuscation (supports stdin "-")\n' +
       '    Aliases: deobf, auto\n' +
       '    Options: -o, --out <file>                      Write recovered JS to file (default: stdout)\n' +
       '             --save-recipe <dir>                   Save planned pipeline.json + snapshots\n' +

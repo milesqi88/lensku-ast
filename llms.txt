@@ -1,0 +1,19 @@
+# Lensku AST
+
+> Apache-2.0 Babel-based JavaScript AST deobfuscator, control-flow unflattener (Relooper/CFG), declarative recipe runner, and node:vm equivalence verifier.
+
+- Website: https://lensku.com/ast/
+- Repository: https://github.com/milesqi88/lensku-ast
+- License: Apache-2.0
+
+## Quick Start (Node.js >= 20)
+- `npm install`
+- `npx lensku-ast deobfuscate examples/local-verify/01-string-array-junk.obf.js` — Zero-config deobfuscation to stdout (supports `-` for stdin and `--json`)
+- `npx lensku-ast profile <file> --json` — Detect obfuscation families & applicable transforms
+- `npx lensku-ast verify <orig.js> <recovered.js> -c "<expr>" --json` — Differential execution check in `node:vm`
+- `npm run verify:local` — Run 4 built-in zero-network verification cases
+
+## Key Files
+- `AGENTS.md` — Full AI agent operating instructions
+- `skills/lensku-ast/SKILL.md` — Ready-to-install Agent Skill
+- `packages/cli/lensku-ast.js` — CLI entrypoint (all subcommands support `--json`)

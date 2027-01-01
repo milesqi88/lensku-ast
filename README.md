@@ -73,6 +73,34 @@ function formatChecksum(items) {
 
 ---
 
+## 30-Second Quick Start
+
+Requires **Node.js >= 20** (run inside the cloned repository):
+
+```bash
+git clone https://github.com/milesqi88/lensku-ast.git
+cd lensku-ast
+npm install
+
+# 1. Watch zero-config deobfuscation run on a real obfuscated sample immediately
+npx lensku-ast deobfuscate examples/local-verify/01-string-array-junk.obf.js
+
+# 2. Or pipe any JS snippet via stdin ("-") with structured --json output
+echo 'function f(x){ return ![] ? 1 : x + (+[]); }' | npx lensku-ast deobfuscate - --json
+
+# 3. Run all 4 zero-network equivalence verification samples
+npm run verify:local
+```
+
+## Use with AI Agents (Claude Code / Codex / Cursor / Antigravity)
+
+Every `lensku-ast` subcommand (`list`, `profile`, `deobfuscate`, `init`, `run`, `diff`, `verify`) natively supports `--json`, and the repository ships [`AGENTS.md`](AGENTS.md), [`llms.txt`](llms.txt), and [`skills/lensku-ast/SKILL.md`](skills/lensku-ast/SKILL.md).
+
+> **Copy-paste starter prompt for your coding agent:**  
+> *"Read `AGENTS.md` in `lensku-ast`. Profile `target.obf.js` with `--json`, run `npx lensku-ast deobfuscate target.obf.js -o target.clean.js --save-recipe ./recipe --json`, and verify equivalence with `npx lensku-ast verify`."*
+
+---
+
 ## Core Architecture
 
 Lensku AST is designed around a **generic engine + declarative recipes** architecture:

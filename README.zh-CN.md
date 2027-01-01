@@ -73,6 +73,34 @@ function formatChecksum(items) {
 
 ---
 
+## 30 秒快速上手
+
+需要 **Node.js >= 20**（在克隆后的仓库目录内执行）：
+
+```bash
+git clone https://github.com/milesqi88/lensku-ast.git
+cd lensku-ast
+npm install
+
+# 1. 直接对内置混淆样例跑一次零配置反混淆，立刻看到还原结果
+npx lensku-ast deobfuscate examples/local-verify/01-string-array-junk.obf.js
+
+# 2. 也支持标准输入管道（"-"）与 --json 结构化输出
+echo 'function f(x){ return ![] ? 1 : x + (+[]); }' | npx lensku-ast deobfuscate - --json
+
+# 3. 运行 4 组零外网本地等价性验证
+npm run verify:local
+```
+
+## 配合 AI Agent 使用（Claude Code / Codex / Cursor / Antigravity）
+
+`lensku-ast` 全部子命令（`list` / `profile` / `deobfuscate` / `init` / `run` / `diff` / `verify`）均原生支持 `--json` 输出，并内置 [`AGENTS.md`](AGENTS.md)、[`llms.txt`](llms.txt) 与 [`skills/lensku-ast/SKILL.md`](skills/lensku-ast/SKILL.md)。
+
+> **直接发给你的 AI 编程助手：**  
+> *"阅读 `lensku-ast` 根目录的 `AGENTS.md`，先用 `profile --json` 摸底 `target.obf.js` 的混淆类型，再运行 `deobfuscate` 产出 `target.clean.js` 与可复现 recipe，最后用 `verify --json` 验证输入输出等价。"*
+
+---
+
 ## 核心架构
 
 Lensku AST 围绕**“通用引擎 + 声明式配方”**构建：
