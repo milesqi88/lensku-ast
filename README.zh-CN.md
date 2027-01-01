@@ -5,10 +5,10 @@
 **通用 JavaScript AST 变换、控制流还原与可执行等价验证工具。**
 
 - 官网入口：https://lensku.com/ast/
-- 授权说明：https://lensku.com/license/
-- 商业与组织授权联系：`hi@milesqi.com`
+- 开源许可：[Apache License 2.0](LICENSE)（[NOTICE](NOTICE)）· https://lensku.com/license/
+- 支持与联系：`hi@milesqi.com`
 
-> **Source Available 声明**：Lensku AST 采用 **Lensku Personal Use License 1.0**（详见 `LICENSE`），属于 **Source Available（源码可见）** 授权而非 OSI 开源许可证。个人非商业学习与研究免费；公司/组织使用、商业用途及独立打包分发须提前联系 `hi@milesqi.com` 取得书面授权。第三方开源依赖沿用各自原始开源许可（详见 `THIRD_PARTY_NOTICES.md`）。
+> **开源许可 — Apache License 2.0**：Lensku AST 采用 **Apache License 2.0**（详见 `LICENSE`）开源，个人与商业用途均可免费使用、修改与分发。`Lensku` 名称与图标商标权归 Miles Qi / Lensku 保留（Apache-2.0 第 6 条）。第三方依赖沿用各自原始开源许可（详见 `THIRD_PARTY_NOTICES.md`）。
 
 ---
 

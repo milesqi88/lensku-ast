@@ -5,10 +5,10 @@
 **Generic JavaScript AST Deobfuscation, Control-Flow Simplification & Executable Equivalence Verification.**
 
 - Website: https://lensku.com/ast/
-- Licensing Policy: https://lensku.com/license/
-- Commercial / Organizational Licensing: `hi@milesqi.com`
+- License: [Apache License 2.0](LICENSE) ([NOTICE](NOTICE)) · https://lensku.com/license/
+- Support & Inquiries: `hi@milesqi.com`
 
-> **Source Available License:** Lensku AST is distributed under the **Lensku Personal Use License 1.0** (`LICENSE`). It is **Source Available** (free for personal non-commercial use) and is **not** an OSI-approved Open Source license. Organizational, commercial, and standalone redistribution uses require a separate written license (`hi@milesqi.com`). Third-party dependencies remain under their own open-source licenses (`THIRD_PARTY_NOTICES.md`).
+> **Open Source — Apache License 2.0:** Lensku AST is open-source software licensed under the **Apache License 2.0** (`LICENSE`) — free for personal and commercial use, modification, and distribution. The `Lensku` name and logo remain trademarks of Miles Qi / Lensku (Apache-2.0 Section 6). Third-party dependencies remain under their own open-source licenses (`THIRD_PARTY_NOTICES.md`).
 
 ---
 

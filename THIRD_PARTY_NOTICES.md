@@ -1,6 +1,6 @@
 # Third-Party Notices
 
-Lensku AST itself is licensed under the **Lensku Personal Use License 1.0** (Source Available; see `LICENSE`).
+Lensku AST itself is open-source software licensed under the **Apache License 2.0** (see `LICENSE` and `NOTICE`).
 
 This repository uses the following third-party open-source packages, each governed by its own respective license. None of these third-party packages are modified or relicensed by Lensku AST.
 
