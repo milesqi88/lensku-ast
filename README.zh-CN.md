@@ -30,7 +30,8 @@
 汇报结果后，等待我发给你需要分析、反混淆并做等价验证的混淆 JS 文件。
 ```
 
-> 仓库内置 AI 规范：[`AGENTS.md`](AGENTS.md) · [`llms.txt`](llms.txt) · [`skills/lensku-ast/SKILL.md`](skills/lensku-ast/SKILL.md)
+> 深度技术文档（中英双语）：[`docs/README.md`](docs/README.md)（[架构原理](docs/architecture.zh-CN.md) · [混淆形态与 18 插件全鉴](docs/obfuscation-and-transforms.zh-CN.md) · [CLI 与配方排错](docs/cli-and-recipes.zh-CN.md)）  
+> 仓库内置 AI 规范：[`docs/ai-reference.md`](docs/ai-reference.md)（[在线纯文本](https://lensku.com/llms/ast.txt)）· [`AGENTS.md`](AGENTS.md) · [`llms.txt`](llms.txt) · [`skills/lensku-ast/SKILL.md`](skills/lensku-ast/SKILL.md)
 
 <details>
 <summary><strong>手工命令行快速上手（CLI / 管道）</strong></summary>

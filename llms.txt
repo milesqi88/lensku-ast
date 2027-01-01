@@ -3,6 +3,7 @@
 > Apache-2.0 Babel-based JavaScript AST deobfuscator, control-flow unflattener (Relooper/CFG), declarative recipe runner, and node:vm equivalence verifier.
 
 - Website: https://lensku.com/ast/
+- Full AI Reference (Single File): https://lensku.com/llms/ast.txt (local: `docs/ai-reference.md`)
 - Repository: https://github.com/milesqi88/lensku-ast
 - License: Apache-2.0
 
@@ -14,6 +15,8 @@
 - `npm run verify:local` — Run 4 built-in zero-network verification cases
 
 ## Key Files
+- `docs/ai-reference.md` — Complete 18-transform / 7-probe / 3-strategy AI reference
+- `docs/README.md` — Deep bilingual docs (architecture, obfuscation patterns & 18 transforms, CLI & recipes)
 - `AGENTS.md` — Full AI agent operating instructions
 - `skills/lensku-ast/SKILL.md` — Ready-to-install Agent Skill
 - `packages/cli/lensku-ast.js` — CLI entrypoint (all subcommands support `--json`)

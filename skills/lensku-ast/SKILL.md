@@ -7,6 +7,10 @@ description: Deobfuscate JavaScript files or piped snippets using Lensku AST (Ap
 
 Use this skill whenever the user wants to inspect, deobfuscate, simplify control flow, or verify semantic equivalence of obfuscated JavaScript using **Lensku AST** (`milesqi88/lensku-ast`).
 
+## 0. Deep Technical Reference
+
+Read `docs/ai-reference.md` (or fetch `https://lensku.com/llms/ast.txt`) whenever you need exact transform options, safety bailout rules, `DispatcherShape` details, or `--json` output schemas.
+
 ## 1. Standard 3-Step Agent Loop (Always Use `--json`)
 
 ```bash

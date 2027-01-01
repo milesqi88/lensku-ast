@@ -2,6 +2,12 @@
 
 Operational contract for AI coding agents (Claude Code, Codex, Antigravity, Cursor) working in or using `milesqi88/lensku-ast`.
 
+## 0. Complete Single-File AI Reference
+
+- Local: [`docs/ai-reference.md`](docs/ai-reference.md)
+- Online (plain text): `https://lensku.com/llms/ast.txt`
+- Human deep docs (EN + ZH): [`docs/README.md`](docs/README.md) (`architecture`, `obfuscation-and-transforms`, `cli-and-recipes`)
+
 ## 1. Quick Commands (Every Subcommand Supports `--json`)
 
 Requires **Node.js >= 20** (`npm install` once for Babel dependencies).

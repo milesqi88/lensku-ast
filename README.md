@@ -30,7 +30,8 @@ Then verify the CLI locally:
 Report the summary and wait for the obfuscated JavaScript file I want you to profile, deobfuscate, and verify.
 ```
 
-> Built-in agent files: [`AGENTS.md`](AGENTS.md) · [`llms.txt`](llms.txt) · [`skills/lensku-ast/SKILL.md`](skills/lensku-ast/SKILL.md)
+> Deep technical docs (EN + ZH): [`docs/README.md`](docs/README.md) ([Architecture](docs/architecture.md) · [18 Transforms & Patterns](docs/obfuscation-and-transforms.md) · [CLI & Recipes](docs/cli-and-recipes.md))  
+> Built-in AI references: [`docs/ai-reference.md`](docs/ai-reference.md) ([online plain-text](https://lensku.com/llms/ast.txt)) · [`AGENTS.md`](AGENTS.md) · [`llms.txt`](llms.txt) · [`skills/lensku-ast/SKILL.md`](skills/lensku-ast/SKILL.md)
 
 <details>
 <summary><strong>Manual Quick Start (CLI / Stdin)</strong></summary>
