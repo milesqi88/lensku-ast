@@ -18,6 +18,42 @@
 
 ---
 
+## Start with Your AI Agent (Recommended — 1-Click Copy)
+
+The fastest way to use **Lensku AST** is through your AI coding agent (**Claude Code, Codex, Cursor, or Antigravity**). Click the **Copy** icon in the top-right corner of the box below and paste it directly into your agent — every CLI subcommand natively outputs `--json` and supports stdin piping (`-`):
+
+```text
+Clone https://github.com/milesqi88/lensku-ast.git into ./lensku-ast, run `npm install`, and read its AGENTS.md and skills/lensku-ast/SKILL.md.
+Then verify the CLI locally:
+1. Run `npx lensku-ast deobfuscate examples/local-verify/01-string-array-junk.obf.js --json` and inspect the size reduction and recovered code.
+2. Run `npm run verify:local` to confirm all 4 zero-network equivalence samples pass.
+Report the summary and wait for the obfuscated JavaScript file I want you to profile, deobfuscate, and verify.
+```
+
+> Built-in agent files: [`AGENTS.md`](AGENTS.md) · [`llms.txt`](llms.txt) · [`skills/lensku-ast/SKILL.md`](skills/lensku-ast/SKILL.md)
+
+<details>
+<summary><strong>Manual Quick Start (CLI / Stdin)</strong></summary>
+
+```bash
+git clone https://github.com/milesqi88/lensku-ast.git
+cd lensku-ast
+npm install
+
+# 1. Watch zero-config deobfuscation run on a real obfuscated sample
+npx lensku-ast deobfuscate examples/local-verify/01-string-array-junk.obf.js
+
+# 2. Or pipe any JS snippet via stdin ("-") with structured --json output
+echo 'function f(x){ return ![] ? 1 : x + (+[]); }' | npx lensku-ast deobfuscate - --json
+
+# 3. Run all 4 zero-network equivalence verification samples
+npm run verify:local
+```
+
+</details>
+
+---
+
 ## See It in Action (Before / After)
 
 Running `npx lensku-ast deobfuscate examples/local-verify/01-string-array-junk.obf.js` automatically profiles the file, decodes the rotated string-array cluster + aliases, removes the dead decoder cluster, inlines object-dictionary helpers, folds literal idioms, and restores structured control flow (`1,565 B -> 434 B`, verified equivalent across inputs in `node:vm`):
@@ -70,34 +106,6 @@ function formatChecksum(items) {
   return out["join"]("-");
 }
 ```
-
----
-
-## 30-Second Quick Start
-
-Requires **Node.js >= 20** (run inside the cloned repository):
-
-```bash
-git clone https://github.com/milesqi88/lensku-ast.git
-cd lensku-ast
-npm install
-
-# 1. Watch zero-config deobfuscation run on a real obfuscated sample immediately
-npx lensku-ast deobfuscate examples/local-verify/01-string-array-junk.obf.js
-
-# 2. Or pipe any JS snippet via stdin ("-") with structured --json output
-echo 'function f(x){ return ![] ? 1 : x + (+[]); }' | npx lensku-ast deobfuscate - --json
-
-# 3. Run all 4 zero-network equivalence verification samples
-npm run verify:local
-```
-
-## Use with AI Agents (Claude Code / Codex / Cursor / Antigravity)
-
-Every `lensku-ast` subcommand (`list`, `profile`, `deobfuscate`, `init`, `run`, `diff`, `verify`) natively supports `--json`, and the repository ships [`AGENTS.md`](AGENTS.md), [`llms.txt`](llms.txt), and [`skills/lensku-ast/SKILL.md`](skills/lensku-ast/SKILL.md).
-
-> **Copy-paste starter prompt for your coding agent:**  
-> *"Read `AGENTS.md` in `lensku-ast`. Profile `target.obf.js` with `--json`, run `npx lensku-ast deobfuscate target.obf.js -o target.clean.js --save-recipe ./recipe --json`, and verify equivalence with `npx lensku-ast verify`."*
 
 ---
 

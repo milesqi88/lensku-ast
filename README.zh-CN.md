@@ -18,6 +18,42 @@
 
 ---
 
+## 用 AI Agent 一键上手（推荐 · 点击右上角复制）
+
+使用 **Lensku AST** 最快的方式是直接交给你的 AI 编程助手（**Claude Code / Codex / Cursor / Antigravity**）。点击下面代码块右上角的**「复制」按钮**，粘贴发给 Agent，全部子命令原生支持 `--json` 与标准输入管道 `-`：
+
+```text
+请先执行 `git clone https://github.com/milesqi88/lensku-ast.git ./lensku-ast && cd lensku-ast && npm install`，然后阅读仓库内的 AGENTS.md 和 skills/lensku-ast/SKILL.md。
+接着帮我完成本地验活：
+1. 运行 `npx lensku-ast deobfuscate examples/local-verify/01-string-array-junk.obf.js --json` 查看体积缩减与还原代码；
+2. 运行 `npm run verify:local` 确认 4 组零外网等价性样例全部通过。
+汇报结果后，等待我发给你需要分析、反混淆并做等价验证的混淆 JS 文件。
+```
+
+> 仓库内置 AI 规范：[`AGENTS.md`](AGENTS.md) · [`llms.txt`](llms.txt) · [`skills/lensku-ast/SKILL.md`](skills/lensku-ast/SKILL.md)
+
+<details>
+<summary><strong>手工命令行快速上手（CLI / 管道）</strong></summary>
+
+```bash
+git clone https://github.com/milesqi88/lensku-ast.git
+cd lensku-ast
+npm install
+
+# 1. 直接对内置混淆样例跑一次零配置反混淆，立刻看到还原结果
+npx lensku-ast deobfuscate examples/local-verify/01-string-array-junk.obf.js
+
+# 2. 也支持标准输入管道（"-"）与 --json 结构化输出
+echo 'function f(x){ return ![] ? 1 : x + (+[]); }' | npx lensku-ast deobfuscate - --json
+
+# 3. 运行 4 组零外网本地等价性验证
+npm run verify:local
+```
+
+</details>
+
+---
+
 ## 效果一览（Before / After）
 
 执行 `npx lensku-ast deobfuscate examples/local-verify/01-string-array-junk.obf.js`，工具会自动完成探针取证、字符串数组轮转解码、别名传播、死解码器簇消除、对象字典花指令内联与语法结构归一化（体积 `1,565 B -> 434 B`，`node:vm` 多组边界输入差分等价）：
@@ -70,34 +106,6 @@ function formatChecksum(items) {
   return out["join"]("-");
 }
 ```
-
----
-
-## 30 秒快速上手
-
-需要 **Node.js >= 20**（在克隆后的仓库目录内执行）：
-
-```bash
-git clone https://github.com/milesqi88/lensku-ast.git
-cd lensku-ast
-npm install
-
-# 1. 直接对内置混淆样例跑一次零配置反混淆，立刻看到还原结果
-npx lensku-ast deobfuscate examples/local-verify/01-string-array-junk.obf.js
-
-# 2. 也支持标准输入管道（"-"）与 --json 结构化输出
-echo 'function f(x){ return ![] ? 1 : x + (+[]); }' | npx lensku-ast deobfuscate - --json
-
-# 3. 运行 4 组零外网本地等价性验证
-npm run verify:local
-```
-
-## 配合 AI Agent 使用（Claude Code / Codex / Cursor / Antigravity）
-
-`lensku-ast` 全部子命令（`list` / `profile` / `deobfuscate` / `init` / `run` / `diff` / `verify`）均原生支持 `--json` 输出，并内置 [`AGENTS.md`](AGENTS.md)、[`llms.txt`](llms.txt) 与 [`skills/lensku-ast/SKILL.md`](skills/lensku-ast/SKILL.md)。
-
-> **直接发给你的 AI 编程助手：**  
-> *"阅读 `lensku-ast` 根目录的 `AGENTS.md`，先用 `profile --json` 摸底 `target.obf.js` 的混淆类型，再运行 `deobfuscate` 产出 `target.clean.js` 与可复现 recipe，最后用 `verify --json` 验证输入输出等价。"*
 
 ---
 
