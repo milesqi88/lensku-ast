@@ -1,3 +1,9 @@
+<p align="center">
+  <a href="https://lensku.com/ast/">
+    <img src="https://raw.githubusercontent.com/milesqi88/lensku/main/brand/banners/social-preview-ast-1280x640.png" alt="Lensku AST" width="100%" />
+  </a>
+</p>
+
 # Lensku AST
 
 [English](README.md) | [简体中文](README.zh-CN.md)
